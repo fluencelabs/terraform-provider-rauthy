@@ -12,7 +12,7 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: fluence-4
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -25,7 +25,7 @@ jobs:
           version: v2.15.0
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: fluence-4
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -62,7 +62,7 @@ jobs:
 
   acceptance:
     name: acceptance (rauthy ${{ matrix.rauthy }})
-    runs-on: ubuntu-latest
+    runs-on: fluence-4
     timeout-minutes: 20
     # Applied to the whole job, not just the test step: booting an unreleased
     # Rauthy tag is itself a way for the forward-looking row to fail.
